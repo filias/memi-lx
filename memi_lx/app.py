@@ -89,6 +89,13 @@ config = MemiConfig(
     layout="enriched",
     title="memi lisboa",
     subtitle="pratica a tua memória",
+    # Search and link previews (see memi_engine/seo.py): what Google shows
+    # for the home page and for each category's landing page.
+    description="Quiz de imagens grátis sobre Lisboa: adivinha estações de metro, monumentos, atrações e freguesias da cidade. Sem conta.",
+    home_title="memi lisboa — quiz de imagens sobre Lisboa",
+    category_title="{category} — quiz de imagens | {title}",
+    category_description="{category}: {count} cartas para adivinhar de memória. {description}",
+    category_intro="{count} cartas nesta categoria. Olha para cada imagem e tenta dizer o que é antes de revelares a resposta.",
     favicon_color="#EE1C25",
     sponsor_url="https://github.com/sponsors/filias",
     sponsor_text="apoiar",
@@ -178,6 +185,11 @@ config = MemiConfig(
     languages={
         "en": {
             "subtitle": "practise your memory",
+            "description": "Free picture quiz about Lisbon: name its metro stations, monuments, sights and parishes. No account needed.",
+            "home_title": "memi lisboa — picture quiz about Lisbon",
+            "category_title": "{category} picture quiz — {title}",
+            "category_description": "{category}: {count} cards to name from memory. {description}",
+            "category_intro": "{count} cards in this category. Look at each picture and try to name it before you reveal the answer.",
             "sponsor_text": "sponsor",
             "label_related_sites": "more memi games",
             "about_html": ABOUT_EN,
