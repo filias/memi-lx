@@ -11,7 +11,7 @@ import memi_lx.providers  # noqa: F401
 # "escolhe uma categoria" ("pick a category" at /en/). The engine has no setting for that, so this rides on
 # analytics_html (raw HTML at the bottom of every page, after app.js); loading
 # a category replaces the card's text, so the map goes with it.
-# static/flag-map-lisboa.svg: the boundary from OpenStreetMap (ODbL), the flag from Wikimedia Commons (public domain).
+# static/map-lisboa.png: the boundary from OpenStreetMap (ODbL), in one colour.
 HOME_CARD_HTML = """
 <style>
     #status.home { width: 100%; text-align: center; }
@@ -23,7 +23,7 @@ HOME_CARD_HTML = """
     var text = status ? status.textContent.trim() : '';
     if (text === 'escolhe uma categoria' || text === 'pick a category') {
         status.classList.add('home');
-        status.insertAdjacentHTML('afterbegin', '<img class="home-map" src="/static/flag-map-lisboa.svg" alt="Lisboa">');
+        status.insertAdjacentHTML('afterbegin', '<img class="home-map" src="/static/map-lisboa.png" alt="Lisboa">');
     }
 })();
 </script>
@@ -79,8 +79,8 @@ config = MemiConfig(
         '<script data-goatcounter="https://memi-lx.goatcounter.com/count"'
         ' async src="//gc.zgo.at/count.js"></script>'
     ) + HOME_CARD_HTML,
-    # The "all done" card shows the same flag map as the home card.
-    done_html='<img class="home-map" src="/static/flag-map-lisboa.svg" alt="Lisboa">',
+    # The "all done" card shows the same map as the home card.
+    done_html='<img class="home-map" src="/static/map-lisboa.png" alt="Lisboa">',
     # What the page tells Google and screen readers it is: this game
     # is Portuguese, not the engine's default English.
     html_lang="pt",
