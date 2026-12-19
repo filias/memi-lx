@@ -180,6 +180,8 @@ config = MemiConfig(
     label_contents="o que há nesta categoria",
     label_open_map="abrir mapa",
     label_listen="ouvir",
+    label_share="partilhar",
+    label_link_copied="ligação copiada",
     # The game in English, at /en/. Answers and tags come from each provider's
     # translations (the EN dicts in memi_lx/categories).
     languages={
@@ -211,6 +213,8 @@ config = MemiConfig(
             "label_contents": "what's in this category",
             "label_open_map": "open map",
             "label_listen": "listen",
+            "label_share": "share",
+            "label_link_copied": "link copied",
             "category_labels": {
                 "cultura": "culture",
                 "geografia": "geography",
