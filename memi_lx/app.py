@@ -182,6 +182,9 @@ config = MemiConfig(
     label_listen="ouvir",
     label_share="partilhar",
     label_link_copied="ligação copiada",
+    label_what_is_it="o que é?",
+    label_card_count="{count} de {total} cartas",
+    label_card_total="{total} cartas",
     # The game in English, at /en/. Answers and tags come from each provider's
     # translations (the EN dicts in memi_lx/categories).
     languages={
@@ -215,6 +218,9 @@ config = MemiConfig(
             "label_listen": "listen",
             "label_share": "share",
             "label_link_copied": "link copied",
+            "label_what_is_it": "what is it?",
+            "label_card_count": "{count} of {total} cards",
+            "label_card_total": "{total} cards",
             "category_labels": {
                 "cultura": "culture",
                 "geografia": "geography",
