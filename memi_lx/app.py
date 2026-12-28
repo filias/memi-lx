@@ -6,6 +6,7 @@ from memi_engine import MemiConfig, create_app
 
 # Import providers to register them
 import memi_lx.providers  # noqa: F401
+from memi_lx.descriptions import DESCRIPTIONS, DESCRIPTIONS_EN
 
 # The home page opens on the menu, and its empty card shows Lisbon's municipal limits in the city flag above
 # "escolhe uma categoria" ("pick a category" at /en/). The engine has no setting for that, so this rides on
@@ -96,6 +97,9 @@ config = MemiConfig(
     category_title="{category} — quiz de imagens | {title}",
     category_description="{category}: {count} cartas para adivinhar de memória. {description}",
     category_intro="{count} cartas nesta categoria. Olha para cada imagem e tenta dizer o que é antes de revelares a resposta.",
+    # What each category is: its page's intro, the side panel and its search
+    # snippet, in place of category_intro (see descriptions.py).
+    category_descriptions=DESCRIPTIONS,
     favicon_color="#EE1C25",
     sponsor_url="https://github.com/sponsors/filias",
     sponsor_text="apoiar",
@@ -195,6 +199,7 @@ config = MemiConfig(
             "category_title": "{category} picture quiz — {title}",
             "category_description": "{category}: {count} cards to name from memory. {description}",
             "category_intro": "{count} cards in this category. Look at each picture and try to name it before you reveal the answer.",
+            "category_descriptions": DESCRIPTIONS_EN,
             "sponsor_text": "sponsor",
             "label_related_sites": "more memi games",
             "about_html": ABOUT_EN,
