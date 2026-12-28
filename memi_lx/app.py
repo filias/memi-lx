@@ -100,6 +100,8 @@ config = MemiConfig(
     # What each category is: its page's intro, the side panel and its search
     # snippet, in place of category_intro (see descriptions.py).
     category_descriptions=DESCRIPTIONS,
+    # IndexNow (Bing and others): public by design, served at /<key>.txt.
+    indexnow_key="1b0213ab077d4c96906655385846cb2a",
     favicon_color="#EE1C25",
     sponsor_url="https://github.com/sponsors/filias",
     sponsor_text="apoiar",
