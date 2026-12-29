@@ -59,9 +59,8 @@ class MonumentsProvider(CategoryProvider):
     key = "cultura:monumentos"
     items = MONUMENTS
     override_name = True
-    # Squares, gardens and an avenue too: a place, not only a monument.
-    question = "que lugar é?"
-    translations = {"en": MONUMENT_EN | {"que lugar é?": "which place is it?"}}
+    question = "que monumento é?"
+    translations = {"en": MONUMENT_EN | {"que monumento é?": "which monument is it?"}}
     map_zoom = 16
     map_bounds = LISBON_BOUNDS
     # Parish tags are place names, not scientific names — render them plain so
