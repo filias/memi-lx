@@ -9,7 +9,7 @@ search snippet shows it whole.
 
 DESCRIPTIONS = {
     # -- Cultura --
-    "cultura:metro": "Adivinha a estação do Metro de Lisboa pela arte e arquitetura: {count} estações, do Oriente e do Aeroporto ao Rossio, à Baixa-Chiado e ao Cais do Sodré.",
+    "cultura:metro": "Adivinha a estação do Metro de Lisboa pela arte e arquitetura: {count} estações, do Oriente ao Rossio, do Campo Grande ao Cais do Sodré.",
     "cultura:monumentos": "Adivinha {count} monumentos e praças de Lisboa pela fotografia, da Torre de Belém e dos Jerónimos ao Castelo de São Jorge, ao Rossio e ao Elevador de Santa Justa.",
     "cultura:museus": "Adivinha {count} museus de Lisboa pelo edifício, da Gulbenkian e do Museu de Arte Antiga ao Museu do Azulejo, aos Coches, ao MAAT e à Casa Fernando Pessoa.",
     # -- Geografia --
@@ -20,7 +20,7 @@ DESCRIPTIONS = {
 
 DESCRIPTIONS_EN = {
     # -- Culture --
-    "cultura:metro": "Name the Lisbon Metro station from its art and architecture: {count} stations, from Oriente and Aeroporto to Rossio, Baixa-Chiado and Cais do Sodré.",
+    "cultura:metro": "Name the Lisbon Metro station from its art and architecture: {count} stations, from Oriente to Rossio, from Campo Grande to Cais do Sodré.",
     "cultura:monumentos": "Name {count} Lisbon landmarks and squares from a photo, from Belém Tower and the Jerónimos Monastery to São Jorge Castle, Rossio and the Santa Justa Lift.",
     "cultura:museus": "Name {count} Lisbon museums from their buildings, from the Gulbenkian and Ancient Art to the Tile Museum, the Coach Museum, MAAT and Fernando Pessoa House.",
     # -- Geography --
