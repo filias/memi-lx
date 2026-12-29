@@ -125,6 +125,9 @@ WIKIPEDIA = {
 # picture lookup doesn't follow redirects): a Commons photo for the card, and
 # the article the details panel reads, (language, title).
 COMMONS_FILES = {
+    # The old car entrance is gone (pedestrians only now) and Commons has no
+    # photo of the new one: the cable car over the gardens, 2023.
+    "Jardim Zoológico de Lisboa": "Teleférico do Jardim Zoológico de Lisboa 04.jpg",
     "Praça do Comércio": "Equestrian statue of King José I with Arco Triunfal da Rua Augusta 45.jpg",
     "Palácio Foz": "Lissabon-Praca dos Restauradores-06-Palacio da Foz-2011-gje (cropped).jpg",
     "Cais das Colunas": "Lisboa January 2015-11.jpg",
@@ -138,6 +141,7 @@ COMMONS_FILES = {
 }
 
 PANEL = {
+    "Jardim Zoológico de Lisboa": ("pt", "Jardim Zoológico de Lisboa"),
     "Praça do Comércio": ("pt", "Praça do Comércio"),
     "Palácio Foz": ("pt", "Palácio Foz"),
     "Cais das Colunas": ("pt", "Cais das Colunas"),
