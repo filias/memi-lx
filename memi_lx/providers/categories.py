@@ -59,7 +59,9 @@ class MonumentsProvider(CategoryProvider):
     key = "cultura:monumentos"
     items = MONUMENTS
     override_name = True
-    translations = {"en": MONUMENT_EN}
+    # Squares, gardens and an avenue too: a place, not only a monument.
+    question = "que lugar é?"
+    translations = {"en": MONUMENT_EN | {"que lugar é?": "which place is it?"}}
     map_zoom = 16
     map_bounds = LISBON_BOUNDS
     # Parish tags are place names, not scientific names — render them plain so
@@ -85,6 +87,8 @@ class ParishesProvider(CategoryProvider):
     key = "geografia:freguesias"
     items = PARISHES
     override_name = True
+    question = "que freguesia é?"
+    translations = {"en": {"que freguesia é?": "which parish is it?"}}
     map_zoom = 14
     map_bounds = LISBON_BOUNDS
 
@@ -113,10 +117,14 @@ class CommonsPlacesProvider(CategoryProvider):
     map_bounds = LISBON_BOUNDS
     tag_style = "plain"
     module = None
+    question_en = None
 
     def __init__(self):
         self.items = list(self.module.ITEMS)
-        self.translations = {"en": getattr(self.module, "EN", {})}
+        en = dict(getattr(self.module, "EN", {}))
+        if self.question and self.question_en:
+            en[self.question] = self.question_en
+        self.translations = {"en": en}
         super().__init__()
 
     def get_image(self, item):
@@ -133,16 +141,22 @@ class CommonsPlacesProvider(CategoryProvider):
 class BairrosProvider(CommonsPlacesProvider):
     key = "geografia:bairros"
     module = bairros
+    question = "que bairro é?"
+    question_en = "which neighbourhood is it?"
 
 
 class MiradourosProvider(CommonsPlacesProvider):
     key = "geografia:miradouros"
     module = miradouros
+    question = "que miradouro é?"
+    question_en = "which viewpoint is it?"
 
 
 class MuseusProvider(CommonsPlacesProvider):
     key = "cultura:museus"
     module = museus
+    question = "que museu é?"
+    question_en = "which museum is it?"
 
 
 register(MetroProvider())
