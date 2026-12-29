@@ -94,7 +94,7 @@ config = MemiConfig(
     subtitle="pratica a tua memória",
     # Search and link previews (see memi_engine/seo.py): what Google shows
     # for the home page and for each category's landing page.
-    description="Quiz de imagens grátis sobre Lisboa: adivinha estações de metro, monumentos, museus, bairros, miradouros e freguesias da cidade. Sem conta.",
+    description="Quiz de imagens grátis sobre Lisboa: adivinha estações de metro, monumentos, museus, bairros, miradouros, freguesias e lisboetas famosos. Sem conta.",
     home_title="memi lisboa — quiz de imagens sobre Lisboa",
     category_title="{category} — quiz de imagens | {title}",
     category_description="{category}: {count} cartas para adivinhar de memória. {description}",
@@ -202,7 +202,7 @@ config = MemiConfig(
     languages={
         "en": {
             "subtitle": "practise your memory",
-            "description": "Free picture quiz about Lisbon: name its metro stations, monuments, sights and parishes. No account needed.",
+            "description": "Free picture quiz about Lisbon: name its metro stations, monuments, museums, neighbourhoods, viewpoints, parishes and famous people. No account needed.",
             "home_title": "memi lisboa — picture quiz about Lisbon",
             "category_title": "{category} picture quiz — {title}",
             "category_description": "{category}: {count} cards to name from memory. {description}",
@@ -247,6 +247,8 @@ config = MemiConfig(
                 "bairros": "neighbourhoods",
                 "miradouros": "viewpoints",
                 "museus": "museums",
+                "pessoas": "people",
+                "lisboetas": "people of lisbon",
             },
         },
     },

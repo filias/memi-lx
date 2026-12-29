@@ -23,7 +23,7 @@ from memi_lx.categories.parishes import (
     MAPS as PARISH_MAPS,
     WIKIPEDIA as PARISH_WIKI,
 )
-from memi_lx.categories import bairros, miradouros, museus
+from memi_lx.categories import bairros, lisboetas, miradouros, museus
 
 # Greater Lisbon. Wikidata coordinates outside it belong to something other
 # than the place on the card, so they get no map.
@@ -35,7 +35,23 @@ class MetroProvider(CategoryProvider):
     items = STATIONS
     override_name = True
     question = "que estação é?"
-    translations = {"en": METRO_EN | {"que estação é?": "which station is it?"}}
+    # The network, too small to read: opens the full map on Commons, with its
+    # author's credit (Chumwa, CC BY-SA 2.5).
+    intro_picture = {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/"
+        "Metro_Lisboa_Route_Map_%28only_with_routes_in_operation%29.png/"
+        "500px-Metro_Lisboa_Route_Map_%28only_with_routes_in_operation%29.png",
+        "href": "https://commons.wikimedia.org/wiki/File:"
+        "Metro_Lisboa_Route_Map_(only_with_routes_in_operation).png",
+        "alt": "mapa do Metro de Lisboa",
+    }
+    translations = {
+        "en": METRO_EN
+        | {
+            "que estação é?": "which station is it?",
+            "mapa do Metro de Lisboa": "map of the Lisbon Metro",
+        }
+    }
     map_zoom = 16
     map_bounds = LISBON_BOUNDS
 
@@ -151,6 +167,19 @@ class MiradourosProvider(CommonsPlacesProvider):
     question_en = "which viewpoint is it?"
 
 
+class LisboetasProvider(CommonsPlacesProvider):
+    """People of Lisbon: a portrait each, tagged with what they were and when."""
+
+    key = "pessoas:lisboetas"
+    module = lisboetas
+    question = "quem é?"
+    question_en = "who is it?"
+    tag_style = None  # "Poeta, 1888–1935": the dates set apart, as memi-pt's
+
+    def get_tag(self, item):
+        return lisboetas.TAGS.get(item)
+
+
 class MuseusProvider(CommonsPlacesProvider):
     key = "cultura:museus"
     module = museus
@@ -164,3 +193,4 @@ register(ParishesProvider())
 register(MuseusProvider())
 register(BairrosProvider())
 register(MiradourosProvider())
+register(LisboetasProvider())
