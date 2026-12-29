@@ -192,6 +192,7 @@ config = MemiConfig(
     label_what_is_it="o que é?",
     label_card_count="{count} de {total} cartas",
     label_card_total="{total} cartas",
+    label_card_progress="carta {seen} de {count}",
     # The game in English, at /en/. Answers and tags come from each provider's
     # translations (the EN dicts in memi_lx/categories).
     languages={
@@ -230,6 +231,7 @@ config = MemiConfig(
             "label_what_is_it": "what is it?",
             "label_card_count": "{count} of {total} cards",
             "label_card_total": "{total} cards",
+            "label_card_progress": "card {seen} of {count}",
             "category_labels": {
                 "cultura": "culture",
                 "geografia": "geography",
