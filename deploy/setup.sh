@@ -32,6 +32,7 @@ systemctl enable --now memi-lx memi-lx-webhook
 cat >> /etc/caddy/Caddyfile <<'EOF'
 
 lx.memi.click {
+    encode zstd gzip
     handle /deploy {
         reverse_proxy localhost:9004
     }
