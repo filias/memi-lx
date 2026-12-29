@@ -15,7 +15,7 @@ DESCRIPTIONS = {
     # -- Geografia --
     "geografia:bairros": "Adivinha {count} bairros de Lisboa pelas suas ruas, de Alfama, da Mouraria e da Graça ao Bairro Alto, ao Chiado, à Madragoa e ao Cais do Sodré.",
     "geografia:miradouros": "Adivinha {count} miradouros de Lisboa pela vista, de Santa Luzia e das Portas do Sol à Senhora do Monte, a São Pedro de Alcântara e a Santa Catarina.",
-    "pessoas:lisboetas": "Reconhece {count} lisboetas, de nascimento ou de vida, de Santo António, Camões e Fernando Pessoa a Amália, Eusébio e Saramago.",
+    "pessoas": "Reconhece {count} pessoas nascidas em Lisboa, de Santo António, Camões e Padre António Vieira a Fernando Pessoa, Amália e Carlos do Carmo.",
     "geografia:freguesias": "As {count} freguesias de Lisboa: o mapa mostra onde fica, tu dizes qual é, de Belém e Alcântara a Arroios, Santa Maria Maior e Parque das Nações.",
 }
 
@@ -27,6 +27,6 @@ DESCRIPTIONS_EN = {
     # -- Geography --
     "geografia:bairros": "Name {count} Lisbon neighbourhoods from their streets, from Alfama, Mouraria and Graça to Bairro Alto, Chiado, Madragoa and Cais do Sodré.",
     "geografia:miradouros": "Name {count} Lisbon viewpoints from the view, from Santa Luzia and Portas do Sol to Senhora do Monte, São Pedro de Alcântara and Santa Catarina.",
-    "pessoas:lisboetas": "Recognise {count} people of Lisbon, born there or at home there, from Saint Anthony, Camões and Fernando Pessoa to Amália, Eusébio and Saramago.",
+    "pessoas": "Recognise {count} people born in Lisbon, from Saint Anthony, Camões and Father António Vieira to Fernando Pessoa, Amália and Carlos do Carmo.",
     "geografia:freguesias": "Lisbon's {count} parishes: the map shows where, you name which, from Belém and Alcântara to Arroios, Santa Maria Maior and Parque das Nações.",
 }

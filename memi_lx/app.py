@@ -248,7 +248,6 @@ config = MemiConfig(
                 "miradouros": "viewpoints",
                 "museus": "museums",
                 "pessoas": "people",
-                "lisboetas": "people of lisbon",
             },
         },
     },
@@ -265,6 +264,18 @@ def _old_attractions(code=""):
     lang = "/en" if request.path.startswith("/en/") else ""
     return redirect(f"{lang}/bairros", 301)
 
+
+def _old_lisboetas(code=""):
+    # Lisboetas was a sub-category of Pessoas for a day: it is Pessoas now.
+    lang = "/en" if request.path.startswith("/en/") else ""
+    return redirect(f"{lang}/pessoas", 301)
+
+
+for _slug in ("lisboetas", "pessoas-lisboetas"):
+    for _prefix in ("", "/en"):
+        _name = f"old_{_slug}{_prefix.replace('/', '_')}"
+        app.add_url_rule(f"{_prefix}/{_slug}", _name, _old_lisboetas)
+        app.add_url_rule(f"{_prefix}/{_slug}/c/<code>", f"{_name}_card", _old_lisboetas)
 
 for _slug in ("atracoes", "geografia-atracoes"):
     for _prefix in ("", "/en"):

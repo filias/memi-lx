@@ -12,8 +12,8 @@ Live at [lx.memi.click](https://lx.memi.click). Pushes to `main` auto-deploy via
 - **Geografia: Bairros** — neighbourhoods: Alfama, Mouraria, Bairro Alto…
 - **Geografia: Miradouros** — viewpoints: Santa Luzia, Graça, Santa Catarina…
 - **Geografia: Freguesias** — the 24 civil parishes of Lisbon
-- **Pessoas: Lisboetas** — people of Lisbon, by birth or by the life they
-  made there: Santo António, Camões, Pessoa, Amália, Eusébio… Each card asks
+- **Pessoas** — people born in Lisbon: Santo António, Camões, Pessoa,
+  Amália, Carlos do Carmo… Each card asks
   "quem é?" and is tagged with what they were and when ("Poeta, 1888–1935")
 
 Each category asks its own question ("que estação é?", "que museu é?"…);
@@ -24,7 +24,7 @@ The Metro panel shows a small map of the network (engine 0.15.9's
 Atrações was split into Bairros, Museus and Monumentos in December 2026;
 `/atracoes` (and its shared cards) redirect to `/bairros`.
 
-Bairros, Miradouros, Museus, Lisboetas and a few Monumentos use a Commons photo picked
+Bairros, Miradouros, Museus, Pessoas and a few Monumentos use a Commons photo picked
 by hand (`FILES` / `COMMONS_FILES` in `memi_lx/categories/`), not the
 Wikipedia article's lead picture, which is often a logo, a map or shows the
 answer written on the building.

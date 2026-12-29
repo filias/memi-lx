@@ -23,7 +23,7 @@ from memi_lx.categories.parishes import (
     MAPS as PARISH_MAPS,
     WIKIPEDIA as PARISH_WIKI,
 )
-from memi_lx.categories import bairros, lisboetas, miradouros, museus
+from memi_lx.categories import bairros, miradouros, museus, pessoas
 
 # Greater Lisbon. Wikidata coordinates outside it belong to something other
 # than the place on the card, so they get no map.
@@ -167,17 +167,17 @@ class MiradourosProvider(CommonsPlacesProvider):
     question_en = "which viewpoint is it?"
 
 
-class LisboetasProvider(CommonsPlacesProvider):
-    """People of Lisbon: a portrait each, tagged with what they were and when."""
+class PessoasProvider(CommonsPlacesProvider):
+    """People born in Lisbon: a portrait each, tagged with what they were and when."""
 
-    key = "pessoas:lisboetas"
-    module = lisboetas
+    key = "pessoas"
+    module = pessoas
     question = "quem é?"
     question_en = "who is it?"
     tag_style = None  # "Poeta, 1888–1935": the dates set apart, as memi-pt's
 
     def get_tag(self, item):
-        return lisboetas.TAGS.get(item)
+        return pessoas.TAGS.get(item)
 
 
 class MuseusProvider(CommonsPlacesProvider):
@@ -193,4 +193,4 @@ register(ParishesProvider())
 register(MuseusProvider())
 register(BairrosProvider())
 register(MiradourosProvider())
-register(LisboetasProvider())
+register(PessoasProvider())
