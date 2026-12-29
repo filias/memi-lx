@@ -34,7 +34,8 @@ class MetroProvider(CategoryProvider):
     key = "cultura:metro"
     items = STATIONS
     override_name = True
-    translations = {"en": METRO_EN}
+    question = "que estação é?"
+    translations = {"en": METRO_EN | {"que estação é?": "which station is it?"}}
     map_zoom = 16
     map_bounds = LISBON_BOUNDS
 
