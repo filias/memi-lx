@@ -15,17 +15,15 @@ from memi_lx.categories.monuments import (
     MONUMENTS,
     WIKIPEDIA as MONUMENT_WIKI,
     PARISHES as MONUMENT_PARISHES,
+    COMMONS_FILES as MONUMENT_FILES,
+    PANEL as MONUMENT_PANEL,
 )
 from memi_lx.categories.parishes import (
     PARISHES,
     MAPS as PARISH_MAPS,
     WIKIPEDIA as PARISH_WIKI,
 )
-from memi_lx.categories.attractions import (
-    ATTRACTIONS,
-    EN as ATTRACTION_EN,
-    WIKIPEDIA as ATTRACTION_WIKI,
-)
+from memi_lx.categories import bairros, miradouros, museus
 
 # Greater Lisbon. Wikidata coordinates outside it belong to something other
 # than the place on the card, so they get no map.
@@ -68,11 +66,18 @@ class MonumentsProvider(CategoryProvider):
     tag_style = "plain"
 
     def get_image(self, item):
+        filename = MONUMENT_FILES.get(item)
+        if filename:
+            return images.get_commons_file_image(filename)
         wiki = MONUMENT_WIKI.get(item, item)
         return images.get_wikipedia_image(wiki)
 
     def get_tag(self, item):
         return MONUMENT_PARISHES.get(item)
+
+    def get_wikipedia_title(self, item):
+        # A Commons photo has no article link: the panel reads PANEL's.
+        return MONUMENT_PANEL.get(item) or super().get_wikipedia_title(item)
 
 
 class ParishesProvider(CategoryProvider):
@@ -94,20 +99,54 @@ class ParishesProvider(CategoryProvider):
         return ("pt", title) if title else None
 
 
-class AttractionsProvider(CategoryProvider):
-    key = "geografia:atracoes"
-    items = ATTRACTIONS
+class CommonsPlacesProvider(CategoryProvider):
+    """Places shown in a chosen Wikimedia Commons photo.
+
+    A Wikipedia article's lead picture is often a logo, a map or an old
+    engraving, so each card names its photo (``FILES``); the details panel
+    reads the article in ``WIKIPEDIA``, ``(lang, title)``.
+    """
+
     override_name = True
-    translations = {"en": ATTRACTION_EN}
     map_zoom = 16
     map_bounds = LISBON_BOUNDS
+    tag_style = "plain"
+    module = None
+
+    def __init__(self):
+        self.items = list(self.module.ITEMS)
+        self.translations = {"en": getattr(self.module, "EN", {})}
+        super().__init__()
 
     def get_image(self, item):
-        wiki = ATTRACTION_WIKI.get(item, item)
-        return images.get_wikipedia_image(wiki)
+        filename = self.module.FILES.get(item)
+        return images.get_commons_file_image(filename) if filename else None
+
+    def get_tag(self, item):
+        return getattr(self.module, "PARISHES", {}).get(item)
+
+    def get_wikipedia_title(self, item):
+        return self.module.WIKIPEDIA.get(item)
+
+
+class BairrosProvider(CommonsPlacesProvider):
+    key = "geografia:bairros"
+    module = bairros
+
+
+class MiradourosProvider(CommonsPlacesProvider):
+    key = "geografia:miradouros"
+    module = miradouros
+
+
+class MuseusProvider(CommonsPlacesProvider):
+    key = "cultura:museus"
+    module = museus
 
 
 register(MetroProvider())
 register(MonumentsProvider())
 register(ParishesProvider())
-register(AttractionsProvider())
+register(MuseusProvider())
+register(BairrosProvider())
+register(MiradourosProvider())

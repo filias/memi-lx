@@ -10,17 +10,21 @@ search snippet shows it whole.
 DESCRIPTIONS = {
     # -- Cultura --
     "cultura:metro": "Adivinha a estação do Metro de Lisboa pela arte e arquitetura: {count} estações, do Oriente e do Aeroporto ao Rossio, à Baixa-Chiado e ao Cais do Sodré.",
-    "cultura:monumentos": "Adivinha {count} monumentos de Lisboa pela fotografia, da Torre de Belém e do Mosteiro dos Jerónimos ao Castelo de São Jorge e ao Elevador de Santa Justa.",
+    "cultura:monumentos": "Adivinha {count} monumentos e praças de Lisboa pela fotografia, da Torre de Belém e dos Jerónimos ao Castelo de São Jorge, ao Rossio e ao Elevador de Santa Justa.",
+    "cultura:museus": "Adivinha {count} museus de Lisboa pelo edifício, da Gulbenkian e do Museu de Arte Antiga ao Museu do Azulejo, aos Coches, ao MAAT e à Casa Fernando Pessoa.",
     # -- Geografia --
-    "geografia:atracoes": "Adivinha {count} bairros, praças e atrações de Lisboa pela fotografia, de Alfama, do Bairro Alto e do Chiado ao Rossio e à Torre Vasco da Gama.",
+    "geografia:bairros": "Adivinha {count} bairros de Lisboa pelas suas ruas, de Alfama, da Mouraria e da Graça ao Bairro Alto, ao Chiado, à Madragoa e ao Cais do Sodré.",
+    "geografia:miradouros": "Adivinha {count} miradouros de Lisboa pela vista, de Santa Luzia e das Portas do Sol à Senhora do Monte, a São Pedro de Alcântara e a Santa Catarina.",
     "geografia:freguesias": "As {count} freguesias de Lisboa: o mapa mostra onde fica, tu dizes qual é, de Belém e Alcântara a Arroios, Santa Maria Maior e Parque das Nações.",
 }
 
 DESCRIPTIONS_EN = {
     # -- Culture --
     "cultura:metro": "Name the Lisbon Metro station from its art and architecture: {count} stations, from Oriente and Aeroporto to Rossio, Baixa-Chiado and Cais do Sodré.",
-    "cultura:monumentos": "Name {count} Lisbon landmarks from a photo, from Belém Tower and the Jerónimos Monastery to São Jorge Castle and the Santa Justa Lift.",
+    "cultura:monumentos": "Name {count} Lisbon landmarks and squares from a photo, from Belém Tower and the Jerónimos Monastery to São Jorge Castle, Rossio and the Santa Justa Lift.",
+    "cultura:museus": "Name {count} Lisbon museums from their buildings, from the Gulbenkian and Ancient Art to the Tile Museum, the Coach Museum, MAAT and Fernando Pessoa House.",
     # -- Geography --
-    "geografia:atracoes": "Name {count} Lisbon neighbourhoods, squares and sights from a photo, from Alfama, Bairro Alto and Chiado to Rossio and the Vasco da Gama Tower.",
+    "geografia:bairros": "Name {count} Lisbon neighbourhoods from their streets, from Alfama, Mouraria and Graça to Bairro Alto, Chiado, Madragoa and Cais do Sodré.",
+    "geografia:miradouros": "Name {count} Lisbon viewpoints from the view, from Santa Luzia and Portas do Sol to Senhora do Monte, São Pedro de Alcântara and Santa Catarina.",
     "geografia:freguesias": "Lisbon's {count} parishes: the map shows where, you name which, from Belém and Alcântara to Arroios, Santa Maria Maior and Parque das Nações.",
 }

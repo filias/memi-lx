@@ -2,6 +2,8 @@
 
 import os
 
+from flask import redirect, request
+
 from memi_engine import MemiConfig, create_app
 
 # Import providers to register them
@@ -92,7 +94,7 @@ config = MemiConfig(
     subtitle="pratica a tua memória",
     # Search and link previews (see memi_engine/seo.py): what Google shows
     # for the home page and for each category's landing page.
-    description="Quiz de imagens grátis sobre Lisboa: adivinha estações de metro, monumentos, atrações e freguesias da cidade. Sem conta.",
+    description="Quiz de imagens grátis sobre Lisboa: adivinha estações de metro, monumentos, museus, bairros, miradouros e freguesias da cidade. Sem conta.",
     home_title="memi lisboa — quiz de imagens sobre Lisboa",
     category_title="{category} — quiz de imagens | {title}",
     category_description="{category}: {count} cartas para adivinhar de memória. {description}",
@@ -238,7 +240,9 @@ config = MemiConfig(
                 "metro": "metro",
                 "monumentos": "monuments",
                 "freguesias": "parishes",
-                "atracoes": "attractions",
+                "bairros": "neighbourhoods",
+                "miradouros": "viewpoints",
+                "museus": "museums",
             },
         },
     },
@@ -246,6 +250,21 @@ config = MemiConfig(
 
 instance_static = os.path.join(os.path.dirname(__file__), "..", "static")
 app = create_app(config, instance_static=instance_static)
+
+
+# Atrações (geografia:atracoes) was split in December 2026: its bairros went to
+# geografia:bairros, its museums to cultura:museus and its squares to
+# cultura:monumentos. Links to it, shared cards included, open Bairros.
+def _old_attractions(code=""):
+    lang = "/en" if request.path.startswith("/en/") else ""
+    return redirect(f"{lang}/bairros", 301)
+
+
+for _slug in ("atracoes", "geografia-atracoes"):
+    for _prefix in ("", "/en"):
+        _name = f"old_{_slug}{_prefix.replace('/', '_')}"
+        app.add_url_rule(f"{_prefix}/{_slug}", _name, _old_attractions)
+        app.add_url_rule(f"{_prefix}/{_slug}/c/<code>", f"{_name}_card", _old_attractions)
 
 if __name__ == "__main__":
     app.run(debug=True, port=8086)
