@@ -44,3 +44,17 @@ the metro stations and parishes) have no entry and show as they are.
 uv sync
 uv run python -m memi_lx.app
 ```
+
+## Deployment
+
+Pushes to `main` deploy: the webhook (`deploy/webhook.py`) pulls, runs
+`uv sync` and restarts the `memi-lx` service (gunicorn, 2 workers, behind
+Caddy). `deploy/setup.sh` sets a new server up.
+
+After a restart, one worker looks up every card's picture and Wikipedia
+details in the background, in Portuguese and English, into memi-engine's disk
+cache (`memi-data.sqlite` in the temp folder, kept two weeks). The first run
+takes about 10 minutes; later ones only fetch new or expired cards. See
+memi-engine's README, *Images → Caching*, to move or turn it off.
+
+Caddy should compress responses: `encode zstd gzip` in the site's block.
