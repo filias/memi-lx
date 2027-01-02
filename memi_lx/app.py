@@ -62,6 +62,20 @@ ABOUT_EN = """
         revealing.</li>
     </ul>
 
+    <h2>Share and challenge your friends</h2>
+    <p>Any card can be sent to someone: the share button sits right next to
+    the question.</p>
+    <ul>
+        <li><strong>ask a friend:</strong> sends the card without its answer.
+        Your friend sees the picture and the question and has to name it
+        before revealing it &mdash; good for a card that stumped you, or one
+        you bet they'll get wrong.</li>
+        <li><strong>share the answer:</strong> once revealed, sends the card
+        with its answer, to pass on something you've just learned.</li>
+    </ul>
+    <p>The link opens straight on that card, with its picture as the preview
+    in WhatsApp, Signal, Slack and the like. No sign-up on either side.</p>
+
     <h2>Why it works</h2>
     <p>It's a simple form of <em>active recall</em> &mdash; pulling
     information out of memory instead of re-reading it. The <em>testing
@@ -152,6 +166,21 @@ config = MemiConfig(
             te é familiar, percorre-a e vê quantas consegues nomear sem
             revelar.</li>
         </ul>
+
+        <h2>Partilha e desafia os amigos</h2>
+        <p>Qualquer carta pode ser enviada a alguém: o botão de partilhar está
+        mesmo ao lado da pergunta.</p>
+        <ul>
+            <li><strong>desafiar um amigo:</strong> envia a carta sem a resposta.
+            Quem a recebe vê a imagem e a pergunta e tem de adivinhar antes de a
+            revelar &mdash; ideal para uma carta que te deixou a pensar, ou uma
+            em que apostas que não vão acertar.</li>
+            <li><strong>partilhar a resposta:</strong> depois de revelar, envia a
+            carta com a resposta, para passares a alguém o que acabaste de
+            aprender.</li>
+        </ul>
+        <p>O link abre diretamente nessa carta, com a imagem na pré-visualização
+        do WhatsApp, do Signal e afins. Sem registo de nenhum dos lados.</p>
 
         <h2>Porque funciona</h2>
         <p>Esta é uma forma simples de <em>recordação ativa</em> &mdash;
